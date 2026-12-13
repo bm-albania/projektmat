@@ -4,9 +4,9 @@ Website edukativ interaktiv për matematikën. Faqja nuk ka vetëm teori: nxën�
 
 ## Si hapet
 
-Nuk ka nevojë për instalim. Hape skedarin `index.html` në çdo shfletues modern (Chrome, Edge, Firefox, Safari). Faqja punon edhe pa internet; me internet ngarkohen vetëm shkronjat (fonts).
+I gjithë website-i është **një skedar i vetëm**: `index.html`. Hape me klik të dyfishtë në çdo shfletues modern (Chrome, Edge, Firefox, Safari). Nuk ka nevojë për instalim dhe punon edhe pa internet; me internet ngarkohen vetëm shkronjat (fonts).
 
-Për ta publikuar online mjafton të ngarkohet i gjithë dosja në GitHub Pages, Netlify ose çdo hosting statik.
+Skedari mund të kopjohet, të dërgohet me email ose të ngarkohet në GitHub Pages, Netlify ose çdo hosting statik, dhe funksionon kudo, sepse dizajni dhe animacionet janë brenda tij.
 
 ## Përmbajtja
 
@@ -22,16 +22,18 @@ Për ta publikuar online mjafton të ngarkohet i gjithë dosja në GitHub Pages,
 | 7. Ushtrime | 25 ushtrime në 3 nivele (lehtë, mesatar, vështirë) me kontroll, ndihmë dhe zgjidhje; progresi ruhet në shfletues; gjenerator ushtrimesh të rastësishme pa fund |
 | Formulat | Përmbledhje e formulave dhe rregullave kryesore |
 
-## Struktura e skedarëve
+## Struktura e kodit
+
+Brenda `index.html`, në rend:
 
 ```
-index.html        faqja dhe teksti teorik
-css/style.css     dizajni (temë e çelët dhe e errët, i përshtatshëm për celular)
-js/core.js        analizuesi i shprehjeve, analiza numerike, motori i grafikëve (canvas)
-js/theory.js      kreu, makina, diagrami me shigjeta, testi i vijës vertikale
-js/explore.js     vetitë, llojet, transformimet, laboratori
-js/examples.js    shembujt hap pas hapi
-js/exercises.js   ushtrimet, kontrolli i përgjigjeve dhe gjeneratori
+<style>                   dizajni (temë e çelët dhe e errët, i përshtatshëm për celular)
+<body>                    teksti teorik dhe të gjitha seksionet
+<script> js/core.js       analizuesi i shprehjeve, analiza numerike, motori i grafikëve (canvas)
+<script> js/theory.js     kreu, makina, diagrami me shigjeta, testi i vijës vertikale
+<script> js/explore.js    vetitë, llojet, transformimet, laboratori
+<script> js/examples.js   shembujt hap pas hapi
+<script> js/exercises.js  ushtrimet, kontrolli i përgjigjeve dhe gjeneratori
 ```
 
-Nuk përdoret asnjë librari e jashtme: grafikët vizatohen me HTML canvas dhe formulat e shkruara nga nxënësi (p.sh. `x^2 - 4x + 3`, `sqrt(x)`, `|x|`, `2^x`) analizohen nga një analizues i vogël në `js/core.js`.
+Nuk përdoret asnjë librari e jashtme: grafikët vizatohen me HTML canvas dhe formulat e shkruara nga nxënësi (p.sh. `x^2 - 4x + 3`, `sqrt(x)`, `|x|`, `2^x`) analizohen nga një analizues i vogël në pjesën `js/core.js`.
