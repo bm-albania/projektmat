@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funksioni dhe grafiku i tij</title>
+<meta name="claude:search" content="Website edukativ interaktiv i matematikës për temën Funksioni dhe grafiku i tij. Nxënësi lexon teorinë, luan me grafikë dhe animacione, ndjek shembuj të zgjidhur hap pas hapi dhe zgjidh ushtrime me tre nivele vështirësie me kontroll të përgjigjeve. Stil letre milimetrike me blu të thellë, të verdhë dhe të kuqe korali.">
+<meta name="description" content="Mëso funksionin dhe grafikun e tij me animacione, grafikë interaktivë, shembuj hap pas hapi dhe ushtrime me kontroll përgjigjesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#kreu" aria-label="Kreu"><span class="logo-f"><i>f</i>(<i>x</i>)</span> Funksioni</a>
+    <nav class="nav scroll" aria-label="Seksionet">
+      <a href="#teoria">Teoria</a>
+      <a href="#vetite">Vetitë</a>
+      <a href="#llojet">Llojet</a>
+      <a href="#transformimet">Transformimet</a>
+      <a href="#laboratori">Laboratori</a>
+      <a href="#shembuj">Shembuj</a>
+      <a href="#ushtrime">Ushtrime</a>
+      <a href="#formulat">Formulat</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= KREU ================= -->
+<section id="kreu" class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <p class="kicker">Matematikë · Projekt edukativ</p>
+      <h1>Funksioni dhe grafiku i tij</h1>
+      <p class="hero-lead">Çdo formulë ka një fytyrë. Këtu e sheh si lind grafiku pikë pas pike, e lëviz me dorë dhe e provon vetë me ushtrime që të tregojnë menjëherë nëse ke të drejtë.</p>
+      <div class="hero-btns">
+        <a class="btn btn-y" href="#teoria">Fillo nga teoria</a>
+        <a class="btn btn-ghost" href="#ushtrime">Shko te ushtrimet</a>
+      </div>
+      <ul class="hero-stats">
+        <li><b>9</b> lloje funksionesh</li>
+        <li><b>7</b> shembuj hap pas hapi</li>
+        <li><b>24+</b> ushtrime me kontroll</li>
+      </ul>
+    </div>
+    <figure class="hero-fig">
+      <canvas id="heroPlot" aria-label="Animacion: grafiku i funksionit vizatohet pikë pas pike"></canvas>
+      <figcaption><span id="heroFormula" class="m">y = x² − 2</span><span id="heroPoint" class="hero-pt"></span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= TEORIA ================= -->
+<section id="teoria" class="band">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-num">Kapitulli 1</p>
+      <h2>Çfarë është funksioni?</h2>
+      <p class="lead">Funksioni është një <b>rregull</b> që çdo numri hyrës i jep <b>saktësisht një</b> numër dalës. Mendoje si një makinë: fut <i>x</i>, merr <i>f</i>(<i>x</i>).</p>
+    </header>
+
+    <div class="def">
+      <h3>Përkufizim</h3>
+      <p>Le të jenë <i>A</i> dhe <i>B</i> dy bashkësi. <b>Funksion</b> nga <i>A</i> në <i>B</i> quhet çdo rregull <i>f</i> që <b>çdo</b> elementi <i>x</i> ∈ <i>A</i> i shoqëron <b>një dhe vetëm një</b> element <i>y</i> ∈ <i>B</i>.</p>
+      <p class="formula m">f : A → B,&nbsp;&nbsp; x ↦ y = f(x)</p>
+      <ul class="terms">
+        <li><b><i>x</i></b> – argumenti (ndryshorja e pavarur)</li>
+        <li><b><i>y</i> = <i>f</i>(<i>x</i>)</b> – vlera e funksionit (ndryshorja e varur), shëmbëlltyra e <i>x</i></li>
+        <li><b><i>D</i>(<i>f</i>)</b> – bashkësia e përcaktimit: të gjitha <i>x</i> për të cilat <i>f</i>(<i>x</i>) ka kuptim</li>
+        <li><b><i>E</i>(<i>f</i>)</b> – bashkësia e vlerave: të gjitha vlerat <i>f</i>(<i>x</i>) që merr funksioni</li>
+      </ul>
+    </div>
+
+    <!-- Makina e funksionit -->
+    <article class="card widget" id="machine">
+      <div class="w-head">
+        <h3>Animacion: makina e funksionit</h3>
+        <p>Zgjidh rregullin, fut një numër dhe shiko çfarë del. Çdo çift (<i>x</i>; <i>y</i>) bëhet një pikë e grafikut.</p>
+      </div>
+      <div class="chips" id="mRules" role="group" aria-label="Rregulli i makinës"></div>
+      <div class="machine-grid">
+        <div>
+          <div class="stage" id="mStage">
+            <div class="belt"></div>
+            <div class="ball ball-in" id="ballIn">3</div>
+            <div class="box" id="mBox">
+              <div class="gears"><span class="gear g1"></span><span class="gear g2"></span></div>
+              <div class="box-rule m" id="mRuleLbl">f(x) = 2x + 1</div>
+            </div>
+            <div class="ball ball-out" id="ballOut"></div>
+            <span class="stage-l">hyrja <i>x</i></span><span class="stage-r">dalja <i>f</i>(<i>x</i>)</span>
+          </div>
+          <form class="row" id="mForm">
+            <label for="mIn">x =</label>
+            <input id="mIn" type="text" inputmode="decimal" value="3" autocomplete="off">
+            <button class="btn" type="submit">Fut në makinë</button>
+            <button class="btn btn-soft" type="button" id="mRand">Numër i rastësishëm</button>
+          </form>
+          <p class="note" id="mMsg"></p>
+        </div>
+        <div class="m-right">
+          <table class="vt" id="mTable"><thead><tr><th><i>x</i></th><th><i>f</i>(<i>x</i>)</th><th>pika</th></tr></thead><tbody></tbody></table>
+          <canvas class="plot plot-sm" id="mPlot" aria-label="Pikat e marra nga makina"></canvas>
+        </div>
+      </div>
+    </article>
+
+    <!-- Diagrami me shigjeta -->
+    <div class="two">
+      <article class="card widget" id="arrows">
+        <div class="w-head">
+          <h3>Interaktiv: a është funksion?</h3>
+          <p>Kliko një element të <i>A</i>, pastaj një element të <i>B</i> për të vizatuar shigjetën. Kliko sërish të njëjtën shigjetë për ta fshirë.</p>
+        </div>
+        <svg id="arrowSvg" viewBox="0 0 420 270" role="img" aria-label="Diagram me shigjeta nga A në B"></svg>
+        <div class="row">
+          <button class="btn btn-soft" type="button" data-preset="fn">Shembull: funksion</button>
+          <button class="btn btn-soft" type="button" data-preset="no">Shembull: jo funksion</button>
+          <button class="btn btn-soft" type="button" data-preset="clear">Pastro</button>
+        </div>
+        <div class="status" id="arrowStatus" aria-live="polite"></div>
+      </article>
+
+      <article class="card">
+        <h3>Dy kushtet e funksionit</h3>
+        <ol class="steps-plain">
+          <li><b>Çdo</b> element i <i>A</i> duhet të ketë shëmbëlltyrë (nga çdo element del një shigjetë).</li>
+          <li>Asnjë element i <i>A</i> nuk ka <b>dy</b> shëmbëlltyra (nga asnjë element nuk dalin dy shigjeta).</li>
+        </ol>
+        <p>Lejohet që dy elemente të ndryshme të <i>A</i> të kenë të njëjtën shëmbëlltyrë. Për shembull, te <span class="m">f(x) = x²</span> kemi <span class="m">f(−2) = f(2) = 4</span>.</p>
+        <h3>Mënyrat e dhënies së funksionit</h3>
+        <div class="ways">
+          <div><b>Me formulë</b><span class="m">f(x) = x² − 1</span></div>
+          <div><b>Me tabelë</b>
+            <table class="vt mini"><tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th>y</th><td>3</td><td>0</td><td>−1</td><td>0</td><td>3</td></tr></table>
+          </div>
+          <div><b>Me fjalë</b><span>Çdo numri i shoqërohet katrori i tij, i zvogëluar me 1.</span></div>
+          <div><b>Me grafik</b><canvas class="plot plot-xs" id="waysPlot" aria-label="Grafiku i y = x² − 1"></canvas></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Grafiku + testi i vijës vertikale -->
+    <div class="def def-alt">
+      <h3>Grafiku i funksionit</h3>
+      <p><b>Grafik</b> i funksionit <i>f</i> quhet bashkësia e të gjitha pikave <i>M</i>(<i>x</i>; <i>f</i>(<i>x</i>)) të planit koordinativ, ku <i>x</i> ∈ <i>D</i>(<i>f</i>).</p>
+      <p class="formula m">G<sub>f</sub> = { (x; y) | x ∈ D(f), y = f(x) }</p>
+      <p>Pika <i>M</i>(<i>a</i>; <i>b</i>) ndodhet në grafik <b>atëherë dhe vetëm atëherë</b> kur <span class="m">f(a) = b</span>.</p>
+    </div>
+
+    <article class="card widget" id="vlt">
+      <div class="w-head">
+        <h3>Animacion: testi i vijës vertikale</h3>
+        <p>Një vijë mund të jetë grafik funksioni vetëm nëse <b>çdo vijë vertikale</b> e pret <b>në të shumtën një pikë</b>. Tërhiq vijën ose shtyp “Skano”.</p>
+      </div>
+      <div class="chips" id="vltCurves" role="group" aria-label="Zgjidh vijën"></div>
+      <canvas class="plot" id="vltPlot" aria-label="Testi i vijës vertikale"></canvas>
+      <div class="row">
+        <label for="vltX" class="sr">Pozicioni i vijës</label>
+        <input type="range" id="vltX" min="-5" max="5" step="0.01" value="1">
+        <button class="btn" type="button" id="vltScan">Skano</button>
+      </div>
+      <div class="status" id="vltStatus" aria-live="polite"></div>
+    </article>
+
+    <!-- Bashkësia e përcaktimit -->
+    <div class="two">
+      <article class="card">
+        <h3>Si gjendet bashkësia e përcaktimit</h3>
+        <p>Përjashtojmë vlerat e <i>x</i> për të cilat formula nuk ka kuptim:</p>
+        <table class="rules">
+          <thead><tr><th>Formula përmban</th><th>Kushti</th><th>Shembull</th></tr></thead>
+          <tbody>
+            <tr><td>Polinom</td><td>pa kusht</td><td class="m">x³ − 2x ⇒ D = ℝ</td></tr>
+            <tr><td>Thyesë <span class="m">P(x)/Q(x)</span></td><td class="m">Q(x) ≠ 0</td><td class="m">1/(x − 3) ⇒ D = ℝ \ {3}</td></tr>
+            <tr><td>Rrënjë katrore <span class="m">√g(x)</span></td><td class="m">g(x) ≥ 0</td><td class="m">√(x + 2) ⇒ D = [−2; +∞)</td></tr>
+            <tr><td>Rrënjë në emërues <span class="m">1/√g(x)</span></td><td class="m">g(x) &gt; 0</td><td class="m">1/√x ⇒ D = (0; +∞)</td></tr>
+            <tr><td>Logaritëm <span class="m">log g(x)</span></td><td class="m">g(x) &gt; 0</td><td class="m">ln(x − 1) ⇒ D = (1; +∞)</td></tr>
+          </tbody>
+        </table>
+      </article>
+      <article class="card">
+        <h3>Pikëprerjet me boshtet</h3>
+        <ul class="terms">
+          <li><b>Me boshtin Oy:</b> zëvendësojmë <span class="m">x = 0</span>; pika është <span class="m">(0; f(0))</span>.</li>
+          <li><b>Me boshtin Ox:</b> zgjidhim ekuacionin <span class="m">f(x) = 0</span>. Rrënjët quhen <b>zerot e funksionit</b>.</li>
+        </ul>
+        <h3>Si ndërtohet grafiku me pika</h3>
+        <ol class="steps-plain">
+          <li>Gjej bashkësinë e përcaktimit.</li>
+          <li>Ndërto tabelën e vlerave për disa <i>x</i>.</li>
+          <li>Shëno pikat (<i>x</i>; <i>y</i>) në planin koordinativ.</li>
+          <li>Bashkoji me një vijë të lëmuar, duke respektuar formën e funksionit.</li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VETITË ================= -->
+<section id="vetite">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-num">Kapitulli 2</p>
+      <h2>Vetitë e funksionit, të lexuara nga grafiku</h2>
+      <p class="lead">Ndiz secilën veti dhe shiko si duket në grafik. Mund të shkruash edhe funksionin tënd.</p>
+    </header>
+
+    <article class="card widget" id="props">
+      <div class="chips" id="propFns" role="group" aria-label="Zgjidh funksionin"></div>
+      <form class="row" id="propForm">
+        <label for="propIn" class="m">f(x) =</label>
+        <input id="propIn" type="text" value="x^2 - 4x + 3" autocomplete="off" spellcheck="false">
+        <button class="btn" type="submit">Vizato</button>
+        <span class="err" id="propErr"></span>
+      </form>
+      <div class="props-grid">
+        <canvas class="plot plot-lg" id="propPlot" aria-label="Grafiku me vetitë e theksuara"></canvas>
+        <div>
+          <div class="toggles" id="propToggles" role="group" aria-label="Vetitë"></div>
+          <div class="row">
+            <button class="btn btn-soft" type="button" id="mirY">Pasqyro ndaj Oy</button>
+            <button class="btn btn-soft" type="button" id="mirO">Pasqyro ndaj O</button>
+          </div>
+          <dl class="facts" id="propFacts"></dl>
+        </div>
+      </div>
+    </article>
+
+    <div class="cards4">
+      <article class="card prop">
+        <h3>Zerot dhe shenja</h3>
+        <p><i>x</i><sub>0</sub> është zero nëse <span class="m">f(x₀) = 0</span>. Funksioni është <b>pozitiv</b> aty ku grafiku është mbi Ox <span class="m">(f(x) &gt; 0)</span> dhe <b>negativ</b> aty ku është nën Ox.</p>
+      </article>
+      <article class="card prop">
+        <h3>Monotonia</h3>
+        <p><b>Rritës</b> në intervalin <i>I</i>: nëse <span class="m">x₁ &lt; x₂ ⇒ f(x₁) &lt; f(x₂)</span>.<br><b>Zbritës</b>: nëse <span class="m">x₁ &lt; x₂ ⇒ f(x₁) &gt; f(x₂)</span>. Grafiku ngjitet ose zbret nga e majta në të djathtë.</p>
+      </article>
+      <article class="card prop">
+        <h3>Funksion çift dhe tek</h3>
+        <p><b>Çift</b>: <span class="m">f(−x) = f(x)</span>, grafiku simetrik ndaj Oy.<br><b>Tek</b>: <span class="m">f(−x) = −f(x)</span>, grafiku simetrik ndaj origjinës O. Kushti: <i>D</i>(<i>f</i>) simetrike ndaj 0.</p>
+      </article>
+      <article class="card prop">
+        <h3>Ekstremumet</h3>
+        <p><i>f</i>(<i>x</i>₀) është <b>maksimum</b> (lokal) nëse pranë <i>x</i>₀ kemi <span class="m">f(x) ≤ f(x₀)</span>, dhe <b>minimum</b> nëse <span class="m">f(x) ≥ f(x₀)</span>. Aty monotonia ndryshon.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LLOJET ================= -->
+<section id="llojet" class="band">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-num">Kapitulli 3</p>
+      <h2>Funksionet bazë dhe parametrat e tyre</h2>
+      <p class="lead">Lëviz rrëshqitësit dhe shiko si ndryshon grafiku. Shtyp “Animo” pranë një parametri për ta parë në lëvizje.</p>
+    </header>
+    <div class="tabs scroll" id="famTabs" role="tablist" aria-label="Llojet e funksioneve"></div>
+    <article class="card widget fam">
+      <div class="fam-grid">
+        <div>
+          <p class="fam-formula m" id="famFormula"></p>
+          <canvas class="plot plot-lg" id="famPlot" aria-label="Grafiku i funksionit të zgjedhur"></canvas>
+        </div>
+        <div>
+          <div id="famSliders"></div>
+          <dl class="facts" id="famFacts"></dl>
+          <div class="note-box" id="famNote"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= TRANSFORMIMET ================= -->
+<section id="transformimet">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-num">Kapitulli 4</p>
+      <h2>Transformimet e grafikut</h2>
+      <p class="lead">Nga një grafik i njohur ndërtojmë shumë të tjerë: e zhvendosim, e shtrijmë dhe e pasqyrojmë. Formula e përgjithshme është <span class="m">g(x) = a · f(x − h) + k</span>.</p>
+    </header>
+    <article class="card widget">
+      <div class="chips" id="trBase" role="group" aria-label="Funksioni bazë"></div>
+      <div class="fam-grid">
+        <div>
+          <p class="fam-formula m" id="trFormula"></p>
+          <canvas class="plot plot-lg" id="trPlot" aria-label="Grafiku bazë dhe grafiku i transformuar"></canvas>
+          <p class="legend"><span class="sw sw-base"></span> grafiku bazë <i>y</i> = <i>f</i>(<i>x</i>) &nbsp; <span class="sw sw-new"></span> grafiku i ri <i>y</i> = <i>g</i>(<i>x</i>)</p>
+        </div>
+        <div>
+          <div id="trSliders"></div>
+          <label class="check"><input type="checkbox" id="trFlipY"> Pasqyrim ndaj Oy: <span class="m">f(−x)</span></label>
+          <div class="row">
+            <button class="btn" type="button" id="trPlay">Animo transformimin</button>
+            <button class="btn btn-soft" type="button" id="trReset">Rivendos</button>
+          </div>
+          <p class="status" id="trCaption" aria-live="polite"></p>
+        </div>
+      </div>
+    </article>
+    <div class="cards3" id="trRules"></div>
+  </div>
+</section>
+
+<!-- ================= LABORATORI ================= -->
+<section id="laboratori" class="band">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-num">Kapitulli 5</p>
+      <h2>Laboratori i grafikëve</h2>
+      <p class="lead">Shkruaj deri në tre funksione dhe krahasoji. Tërhiq grafikun për ta lëvizur, përdor rrotën e mausit ose butonat për zmadhim, kalo mbi vijë për të lexuar koordinatat.</p>
+    </header>
+    <article class="card widget lab">
+      <div class="lab-grid">
+        <div class="lab-side">
+          <div id="labInputs"></div>
+          <p class="hint">Shembuj: <span class="chips chips-sm" id="labEx"></span></p>
+          <p class="hint">Shkruaj: <code>x^2</code> për x², <code>sqrt(x)</code> për √x, <code>|x|</code> ose <code>abs(x)</code>, <code>sin(x)</code>, <code>1/x</code>, <code>2^x</code>, <code>ln(x)</code>, <code>pi</code>.</p>
+          <form class="row" id="labCalc">
+            <label for="labA" class="m">f₁(</label>
+            <input id="labA" type="text" inputmode="decimal" value="2" class="short" autocomplete="off">
+            <span class="m">) =</span>
+            <output id="labOut" class="m out">?</output>
+            <button class="btn btn-soft" type="submit">Llogarit</button>
+          </form>
+          <table class="vt" id="labTable"></table>
+        </div>
+        <div>
+          <div class="plot-wrap">
+            <canvas class="plot plot-lab" id="labPlot" aria-label="Laboratori i grafikëve"></canvas>
+            <div class="zoom">
+              <button type="button" id="zIn" aria-label="Zmadho">+</button>
+              <button type="button" id="zOut" aria-label="Zvogëlo">−</button>
+              <button type="button" id="zHome" aria-label="Rivendos pamjen">⟲</button>
+            </div>
+          </div>
+          <p class="coords" id="labCoords">Kalo mbi një grafik për të parë koordinatat.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= SHEMBUJ ================= -->
+<section id="shembuj">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-num">Kapitulli 6</p>
+      <h2>Shembuj të zgjidhur hap pas hapi</h2>
+      <p class="lead">Zgjidhja shfaqet një hap në një herë, dhe grafiku plotësohet bashkë me të. Mendo vetë para se të shtypësh “Hapi tjetër”.</p>
+    </header>
+    <div class="tabs scroll" id="exTabs" role="tablist" aria-label="Shembujt"></div>
+    <article class="card widget example" id="exCard">
+      <div class="ex-grid">
+        <div>
+          <p class="badge" id="exLevel"></p>
+          <h3 id="exTitle"></h3>
+          <p class="ex-task" id="exTask"></p>
+          <ol class="ex-steps" id="exSteps"></ol>
+          <div class="row">
+            <button class="btn" type="button" id="exNext">Hapi tjetër</button>
+            <button class="btn btn-soft" type="button" id="exAll">Shfaq të gjithë</button>
+            <button class="btn btn-soft" type="button" id="exRestart">Rifillo</button>
+          </div>
+        </div>
+        <div class="ex-right">
+          <canvas class="plot plot-lg" id="exPlot" aria-label="Grafiku i shembullit"></canvas>
+          <p class="ex-progress" id="exProgress"></p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= USHTRIME ================= -->
+<section id="ushtrime" class="band">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-num">Kapitulli 7</p>
+      <h2>Ushtrime për praktikë</h2>
+      <p class="lead">Zgjidh nivelin. Shkruaj përgjigjen dhe shtyp “Kontrollo”. Numrat dhjetorë pranohen me presje ose pikë (1,5 ose 1.5), edhe thyesat si 3/2. Kur përgjigjja ka disa numra, ndaji me pikëpresje: <code>2; 3</code>.</p>
+    </header>
+    <div class="level-bar">
+      <div class="tabs" id="lvlTabs" role="tablist" aria-label="Niveli i vështirësisë"></div>
+      <div class="progress" aria-live="polite">
+        <span id="lvlScore">0 / 0</span>
+        <div class="pbar"><div id="lvlBar"></div></div>
+      </div>
+    </div>
+    <div class="ex-list" id="exList"></div>
+
+    <article class="card gen">
+      <div class="gen-head">
+        <div>
+          <h3>Gjeneratori i ushtrimeve</h3>
+          <p>Ushtrime të reja pa fund, me numra të rastësishëm. Seria juaj e përgjigjeve të sakta: <b id="streak">0</b></p>
+        </div>
+        <div class="row">
+          <label for="genLvl" class="sr">Niveli</label>
+          <select id="genLvl"><option value="0">Lehtë</option><option value="1" selected>Mesatar</option><option value="2">Vështirë</option></select>
+          <button class="btn" type="button" id="genNew">Ushtrim i ri</button>
+        </div>
+      </div>
+      <div id="genBox"></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= FORMULAT ================= -->
+<section id="formulat">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-num">Përmbledhje</p>
+      <h2>Formulat dhe rregullat kryesore</h2>
+      <p class="lead">Gjithçka që duhet mbajtur mend, në një vend.</p>
+    </header>
+    <div class="sheet">
+      <div class="card">
+        <h3>Funksioni linear</h3>
+        <p class="m big">f(x) = ax + b</p>
+        <ul>
+          <li><i>a</i> – koeficienti këndor (pjerrësia), <span class="m">a = (y₂ − y₁)/(x₂ − x₁)</span></li>
+          <li><i>b</i> – ordinata e pikëprerjes me Oy: <span class="m">(0; b)</span></li>
+          <li>Zero: <span class="m">x = −b/a</span> (kur <i>a</i> ≠ 0)</li>
+          <li><span class="m">a &gt; 0</span> rritës, <span class="m">a &lt; 0</span> zbritës, <span class="m">a = 0</span> konstant</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Funksioni i fuqisë së dytë</h3>
+        <p class="m big">f(x) = ax² + bx + c,&nbsp; a ≠ 0</p>
+        <ul>
+          <li>Dallori: <span class="m">Δ = b² − 4ac</span></li>
+          <li>Zerot: <span class="m">x₁,₂ = (−b ± √Δ) / 2a</span></li>
+          <li>Kulmi: <span class="m">V(−b/2a; −Δ/4a)</span></li>
+          <li>Boshti i simetrisë: <span class="m">x = −b/2a</span></li>
+          <li><span class="m">a &gt; 0</span> hapet lart (ka minimum), <span class="m">a &lt; 0</span> poshtë (ka maksimum)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Transformimet</h3>
+        <ul>
+          <li><span class="m">f(x) + k</span>: lart me <i>k</i> (poshtë nëse <i>k</i> &lt; 0)</li>
+          <li><span class="m">f(x − h)</span>: djathtas me <i>h</i> (majtas nëse <i>h</i> &lt; 0)</li>
+          <li><span class="m">a·f(x)</span>: shtrirje vertikale me faktor <i>a</i></li>
+          <li><span class="m">−f(x)</span>: simetri ndaj Ox</li>
+          <li><span class="m">f(−x)</span>: simetri ndaj Oy</li>
+          <li><span class="m">|f(x)|</span>: pjesa nën Ox pasqyrohet sipër</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Vetitë</h3>
+        <ul>
+          <li>Çift: <span class="m">f(−x) = f(x)</span>, simetri ndaj Oy</li>
+          <li>Tek: <span class="m">f(−x) = −f(x)</span>, simetri ndaj O</li>
+          <li>Rritës: <span class="m">x₁ &lt; x₂ ⇒ f(x₁) &lt; f(x₂)</span></li>
+          <li>Zbritës: <span class="m">x₁ &lt; x₂ ⇒ f(x₁) &gt; f(x₂)</span></li>
+          <li>Zerot: zgjidhjet e <span class="m">f(x) = 0</span></li>
+          <li>Pika <span class="m">(a; b)</span> në grafik ⇔ <span class="m">f(a) = b</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Funksione të tjera bazë</h3>
+        <ul>
+          <li><span class="m">y = |x|</span>: <i>D</i> = ℝ, <i>E</i> = [0; +∞), çift</li>
+          <li><span class="m">y = √x</span>: <i>D</i> = <i>E</i> = [0; +∞), rritës</li>
+          <li><span class="m">y = k/x</span>: <i>D</i> = ℝ \ {0}, asimptotat Ox dhe Oy</li>
+          <li><span class="m">y = aˣ</span>: <i>E</i> = (0; +∞), kalon nga (0; 1)</li>
+          <li><span class="m">y = logₐ x</span>: <i>D</i> = (0; +∞), kalon nga (1; 0)</li>
+          <li><span class="m">y = A sin(Bx)</span>: amplituda |<i>A</i>|, perioda <span class="m">2π/|B|</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Bashkësia e përcaktimit</h3>
+        <ul>
+          <li>Emëruesi ≠ 0</li>
+          <li>Nën rrënjën katrore ≥ 0</li>
+          <li>Rrënjë në emërues: nën rrënjë &gt; 0</li>
+          <li>Nën logaritëm &gt; 0</li>
+          <li>Polinomet: <i>D</i> = ℝ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><b>Funksioni dhe grafiku i tij</b> · Projekt edukativ në matematikë</p>
+    <nav class="scroll" aria-label="Lidhje në fund">
+      <a href="#teoria">Teoria</a><a href="#vetite">Vetitë</a><a href="#llojet">Llojet</a><a href="#transformimet">Transformimet</a><a href="#laboratori">Laboratori</a><a href="#shembuj">Shembuj</a><a href="#ushtrime">Ushtrime</a><a href="#formulat">Formulat</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/core.js"></script>
+<script src="js/theory.js"></script>
+<script src="js/explore.js"></script>
+<script src="js/examples.js"></script>
+<script src="js/exercises.js"></script>
+</body>
+</html>
